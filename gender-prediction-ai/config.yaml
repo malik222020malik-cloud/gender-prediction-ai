@@ -1,0 +1,83 @@
+# ============================================
+# Gender Prediction Model Configuration
+# ============================================
+
+# Data Settings
+data:
+  # Languages to support
+  languages: ["arabic", "english"]
+  
+  # Dataset sizes
+  train_size: 100000
+  val_size: 20000
+  test_size: 20000
+  
+  # Data augmentation
+  augmentation:
+    enabled: true
+    noise_ratio: 0.1
+  
+  # Character settings
+  max_name_length: 30
+  min_name_length: 2
+
+# Model Settings
+model:
+  # Model type: "lstm" or "transformer"
+  type: "lstm"
+  
+  # Embedding
+  embedding_dim: 128
+  
+  # LSTM specific
+  lstm:
+    hidden_dim: 256
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.3
+  
+  # Transformer specific
+  transformer:
+    d_model: 128
+    nhead: 8
+    num_layers: 3
+    dropout: 0.1
+
+# Training Settings
+training:
+  batch_size: 256
+  epochs: 50
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  
+  # Early stopping
+  early_stopping:
+    enabled: true
+    patience: 5
+    min_delta: 0.001
+  
+  # Learning rate scheduler
+  scheduler:
+    type: "cosine"  # "step", "cosine", "plateau"
+    warmup_epochs: 2
+  
+  # Class balancing
+  class_weights: "balanced"  # "balanced" or null
+
+# Evaluation Settings
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1", "roc_auc"]
+  threshold: 0.5
+
+# API Settings
+api:
+  host: "0.0.0.0"
+  port: 8000
+  max_batch_size: 1000
+  rate_limit: 100  # requests per minute
+
+# Paths
+paths:
+  data_dir: "./data"
+  models_dir: "./models/saved"
+  logs_dir: "./logs"

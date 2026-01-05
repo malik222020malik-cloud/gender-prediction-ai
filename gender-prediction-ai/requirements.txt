@@ -1,0 +1,29 @@
+# Core ML Libraries
+torch>=2.0.0
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# Data Processing
+tqdm>=4.65.0
+arabic-reshaper>=3.0.0
+python-bidi>=0.4.2
+
+# API & Web
+fastapi>=0.100.0
+uvicorn>=0.22.0
+python-multipart>=0.0.6
+aiofiles>=23.0.0
+
+# Training & Evaluation
+tensorboard>=2.13.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Testing
+pytest>=7.4.0
+httpx>=0.24.0
+
+# Utilities
+pyyaml>=6.0
+requests>=2.31.0

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 توقّع جنس الاسم | Gender Prediction</title>
+    <meta name="description"
+        content="نظام ذكي للتنبؤ بجنس الأسماء باستخدام الذكاء الاصطناعي - يدعم الأسماء العربية والإنجليزية">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background-decoration">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <!-- Controls (Language & Theme) -->
+            <div class="header-controls">
+                <button id="langToggle" class="control-btn" title="Switch Language">
+                    <span class="btn-emoji">🌐</span>
+                    <span class="lang-text">EN</span>
+                </button>
+                <button id="themeToggle" class="control-btn" title="Toggle Dark/Light Mode">
+                    <span class="theme-icon">☀️</span>
+                </button>
+            </div>
+
+            <div class="logo">
+                <span class="logo-icon">🎯</span>
+                <h1>Gender Predictor</h1>
+            </div>
+            <p class="tagline" data-ar="توقّع جنس الاسم باستخدام الذكاء الاصطناعي"
+                data-en="Predict gender from names using AI">توقّع جنس الاسم باستخدام الذكاء الاصطناعي</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Single Prediction Card -->
+            <section class="card prediction-card">
+                <div class="card-header">
+                    <h2 data-ar="✨ توقّع جنس اسم" data-en="✨ Predict Name Gender">✨ توقّع جنس اسم</h2>
+                    <span class="badge" data-ar="سريع" data-en="Fast">سريع</span>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="nameInput" class="name-input"
+                        placeholder="أدخل الاسم هنا... (مثال: محمد، Sarah)"
+                        data-placeholder-ar="أدخل الاسم هنا... (مثال: محمد، Sarah)"
+                        data-placeholder-en="Enter name here... (e.g., Mohammad, Sarah)" autocomplete="off">
+                    <button id="predictBtn" class="predict-btn">
+                        <span class="btn-icon">🔮</span>
+                        <span class="btn-text" data-ar="توقّع" data-en="Predict">توقّع</span>
+                    </button>
+                </div>
+
+                <!-- Result Display -->
+                <div id="resultSection" class="result-section hidden">
+                    <div class="result-card" id="resultCard">
+                        <div class="result-icon" id="resultIcon">👤</div>
+                        <div class="result-details">
+                            <div class="result-name" id="resultName">-</div>
+                            <div class="result-gender" id="resultGender">-</div>
+                        </div>
+                        <div class="result-confidence">
+                            <div class="confidence-label" data-ar="الثقة" data-en="Confidence">الثقة</div>
+                            <div class="confidence-value" id="confidenceValue">0%</div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="probabilities">
+                        <div class="prob-item male">
+                            <span class="prob-icon">👨</span>
+                            <span class="prob-label" data-ar="ذكر" data-en="Male">ذكر</span>
+                            <div class="prob-bar">
+                                <div class="prob-fill" id="maleProb"></div>
+                            </div>
+                            <span class="prob-value" id="maleProbValue">0%</span>
+                        </div>
+                        <div class="prob-item female">
+                            <span class="prob-icon">👩</span>
+                            <span class="prob-label" data-ar="أنثى" data-en="Female">أنثى</span>
+                            <div class="prob-bar">
+                                <div class="prob-fill" id="femaleProb"></div>
+                            </div>
+                            <span class="prob-value" id="femaleProbValue">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Batch Prediction Card -->
+            <section class="card batch-card">
+                <div class="card-header">
+                    <h2 data-ar="📊 توقّع مجموعة أسماء" data-en="📊 Batch Prediction">📊 توقّع مجموعة أسماء</h2>
+                    <span class="badge secondary" data-ar="حتى 1000 اسم" data-en="Up to 1000 names">حتى 1000 اسم</span>
+                </div>
+
+                <div class="batch-input-group">
+                    <textarea id="batchInput" class="batch-textarea"
+                        placeholder="أدخل الأسماء (اسم واحد في كل سطر)&#10;مثال:&#10;محمد&#10;فاطمة&#10;John&#10;Sarah"
+                        rows="6"></textarea>
+                    <button id="batchPredictBtn" class="predict-btn batch-btn">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text" data-ar="توقّع الكل" data-en="Predict All">توقّع الكل</span>
+                    </button>
+                </div>
+
+                <!-- Batch Results -->
+                <div id="batchResultSection" class="batch-results hidden">
+                    <div class="batch-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="totalCount">0</span>
+                            <span class="stat-label">إجمالي</span>
+                        </div>
+                        <div class="stat-item male">
+                            <span class="stat-value" id="maleCount">0</span>
+                            <span class="stat-label">👨 ذكور</span>
+                        </div>
+                        <div class="stat-item female">
+                            <span class="stat-value" id="femaleCount">0</span>
+                            <span class="stat-label">👩 إناث</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="processingTime">0</span>
+                            <span class="stat-label">مللي ثانية</span>
+                        </div>
+                    </div>
+
+                    <div class="batch-table-container">
+                        <table class="batch-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>الاسم</th>
+                                    <th>الجنس</th>
+                                    <th>الثقة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="batchTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button id="downloadBtn" class="download-btn">
+                        <span>📥</span> تحميل CSV
+                    </button>
+                </div>
+            </section>
+
+            <!-- File Upload Card -->
+            <section class="card file-card">
+                <div class="card-header">
+                    <h2 data-ar="📁 معالجة ملف CSV" data-en="📁 Process CSV File">📁 معالجة ملف CSV</h2>
+                    <span class="badge tertiary" data-ar="ملايين الأسماء" data-en="Millions of names">ملايين
+                        الأسماء</span>
+                </div>
+
+                <div class="file-upload-area" id="dropZone">
+                    <div class="upload-icon">📤</div>
+                    <p>اسحب ملف CSV هنا أو</p>
+                    <label class="file-label">
+                        <input type="file" id="fileInput" accept=".csv" hidden>
+                        <span class="file-btn">اختر ملف</span>
+                    </label>
+                    <p class="file-hint">يجب أن يحتوي على عمود باسم "name"</p>
+                </div>
+
+                <div id="fileProgress" class="file-progress hidden">
+                    <div class="progress-info">
+                        <span id="fileName">file.csv</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div id="progressStatus" class="progress-status">جاري المعالجة...</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p data-ar="مبني بـ ❤️ باستخدام PyTorch و FastAPI" data-en="Built with ❤️ using PyTorch & FastAPI">مبني بـ
+                ❤️ باستخدام PyTorch و FastAPI</p>
+            <div class="footer-links">
+                <a href="/docs" target="_blank">📚 API Docs</a>
+                <a href="https://github.com/malik222020malik-cloud" target="_blank">⭐ GitHub</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p>جاري المعالجة...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
